@@ -53,7 +53,7 @@ const getUpcomingHours = (forecastDays: any[], localtime?: string) => {
 };
 
 function App() {
-  const [city, setCity] = useState('Delhi');
+  const [city, setCity] = useState('Delhi, India');
   const [unit, setUnit] = useState<TempUnit>('C');
   const [weatherData, setWeatherData] = useState<any>(null);
   const [loading, setLoading] = useState(false);

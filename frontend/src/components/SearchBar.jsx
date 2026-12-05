@@ -75,7 +75,7 @@ const SearchBar = ({ onSearch, onUseLocation, locating, loading }) => {
     const query =
       item.lat != null && item.lon != null
         ? `${item.lat},${item.lon}`
-        : item.name;
+        : `${item.name}, ${item.country}`;
     onSearch(query);
     setCity('');
     resetDropdown();
