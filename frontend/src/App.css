@@ -1,34 +1,187 @@
 .bg-sunrise {
-  background: linear-gradient(to bottom right, #1c2f49, #ff5f9d);
-}
-.bg-day {
-  background: linear-gradient(to bottom right, #30507e, #1c2f49);
-}
-.bg-sunset {
-  background: linear-gradient(to bottom right, #30507e, #f85f9f);
-}
-.bg-night {
-   background: linear-gradient(to bottom right, #1c2f49, #0d151f);
+  background:
+    radial-gradient(circle at 18% 15%, rgba(255, 166, 115, 0.34), transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(255, 95, 157, 0.28), transparent 50%),
+    linear-gradient(145deg, #16243d 0%, #2d3e62 48%, #7a3e65 100%);
 }
 
-.app{
-  width: 100vw;
-  min-height: 100vh;
+.bg-day {
+  background:
+    radial-gradient(circle at 20% 12%, rgba(125, 211, 252, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.2), transparent 50%),
+    linear-gradient(145deg, #1b3b6f 0%, #27538c 52%, #132847 100%);
+}
+
+.bg-sunset {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(251, 146, 60, 0.32), transparent 48%),
+    radial-gradient(circle at 82% 80%, rgba(236, 72, 153, 0.28), transparent 50%),
+    linear-gradient(145deg, #1e2d4f 0%, #4b3869 52%, #7c355b 100%);
+}
+
+.bg-night {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.22), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(30, 64, 175, 0.22), transparent 50%),
+    linear-gradient(145deg, #0b1120 0%, #152238 55%, #090e17 100%);
+}
+
+.app {
+  width: 100%;
+  min-height: 100svh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  transition: background 0.6s ease;
 }
 
 .container {
+  width: 100%;
+  max-width: 920px;
+  padding: 2rem 1.25rem 3rem;
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
 }
 
-.card{
-  background: rgba(50, 50, 50, 0.2);
+.top-bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.unit-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.unit-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.unit-btn:hover {
+  color: var(--text-primary);
+}
+
+.unit-btn.active {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.card {
+  background: var(--glass-bg);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 var(--glass-highlight);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  padding: 1.5rem;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.2rem;
   border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(50, 50, 50, 0.3);
-  padding: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.status-error {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.25rem;
+}
+
+.skeleton-card {
+  height: 220px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 25%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+.skeleton-strip {
+  height: 160px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1.25rem 1rem 2rem;
+    gap: 1rem;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .unit-toggle {
+    align-self: flex-end;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
 }
