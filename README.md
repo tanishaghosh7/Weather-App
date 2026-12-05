@@ -42,50 +42,10 @@ Weather-App/
 │   ├── package.json
 │   └── vite.config.ts
 └── server/
-    ├── .env            # Local environment variables (do not commit)
+    ├── .env           
     ├── index.js
     └── package.json
 ```
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v18+ recommended)
-- A WeatherAPI key from [weatherapi.com](https://www.weatherapi.com/)
-- A Gemini API key from [Google AI Studio](https://aistudio.google.com/) (for the Ask Weather AI Q&A feature)
-
-### 1. Backend Setup
-
-```bash
-cd server
-npm install
-```
-
-Create a `server/.env` file with your API keys:
-
-```env
-API_KEY=your_weatherapi_key_here
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-Start the Express server (runs on port `5000`):
-
-```bash
-npm start
-```
-
-### 2. Frontend Setup
-
-In a separate terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite (typically `http://localhost:5173`) in your browser.
 
 ## API Endpoints
 
@@ -94,14 +54,5 @@ The Express server exposes three endpoints so your API keys stay off the client:
 - `GET /api/weather?city=<query>` — Fetches current weather, astronomy, hourly, and multi-day forecast data (`days=7`). Accepts a city name or `lat,lon` coordinates.
 - `GET /api/search?q=<query>` — Returns matching city suggestions for queries of 2 or more characters.
 - `POST /api/ai/ask` — Answers natural-language weather questions grounded in the active forecast using Gemini (`gemini-4-hydrogen`).
-
-## Available Scripts
-
-### Backend (`server/`)
-- `npm start` — Start the Express proxy server (`node index.js`)
-
-### Frontend (`frontend/`)
-- `npm run dev` — Start the Vite development server
-- `npm run build` — Type-check and build for production (`tsc -b && vite build`)
 - `npm run lint` — Run `oxlint`
 - `npm run preview` — Preview the production build locally
