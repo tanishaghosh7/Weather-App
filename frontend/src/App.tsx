@@ -5,6 +5,7 @@ import SearchBar from './components/SearchBar';
 import CurrentWeather from './components/CurrentWeather';
 import HourlyForecast from './components/HourlyForecast';
 import WeeklyForecast from './components/WeeklyForecast';
+import WeatherAssistant from './components/WeatherAssistant';
 
 type TempUnit = 'C' | 'F';
 
@@ -191,6 +192,11 @@ function App() {
               unit={unit}
             />
             <HourlyForecast data={weatherData.hourly} unit={unit} />
+            <WeatherAssistant
+              key={`${weatherData.location?.name}-${weatherData.location?.country}`}
+              weather={weatherData}
+              unit={unit}
+            />
             <WeeklyForecast data={weatherData.weekly} unit={unit} />
           </>
         )}

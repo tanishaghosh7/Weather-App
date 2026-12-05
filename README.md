@@ -1,6 +1,6 @@
 # Weather App
 
-A full-stack weather forecast application built with React, TypeScript, Vite, and an Express backend proxy powered by [WeatherAPI](https://www.weatherapi.com/). Features an atmospheric glassmorphism UI that adapts to the searched city's local time of day.
+A full-stack weather forecast application built with React, TypeScript, Vite, and an Express backend proxy powered by [WeatherAPI](https://www.weatherapi.com/) and the Google Gemini Interactions API. Features an atmospheric glassmorphism UI that adapts to the searched city's local time of day and includes an AI weather Q&A assistant.
 
 ## Features
 
@@ -11,12 +11,13 @@ A full-stack weather forecast application built with React, TypeScript, Vite, an
 - **Next 24 Hours Forecast:** Horizontal hourly strip starting from the searched city's current hour with temperature and rain probability.
 - **Upcoming Multi-Day Forecast:** Daily forecast rows with precipitation chance, weather conditions, and relative temperature range bars.
 - **Time-of-Day Themes:** Dynamic sunrise, day, sunset, and night gradient backgrounds based on the selected city's local time.
+- **Ask Weather AI (Q&A):** Multi-turn weather Q&A assistant powered by Gemini (`gemini-4-hydrogen`) with quick-prompt suggestions grounded in the active city's live forecast.
 
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite, `date-fns`, CSS3
-- **Backend:** Node.js, Express 5, `node-fetch`, `cors`, `dotenv`
-- **API:** WeatherAPI (`forecast.json` & `search.json`)
+- **Backend:** Node.js, Express 5, `@google/genai`, `node-fetch`, `cors`, `dotenv`
+- **APIs:** WeatherAPI (`forecast.json` & `search.json`), Google Gemini Interactions API
 
 ## Project Structure
 
@@ -29,6 +30,7 @@ Weather-App/
 │   │   │   ├── CurrentWeather.jsx / .css
 │   │   │   ├── HourlyForecast.jsx / .css
 │   │   │   ├── SearchBar.jsx / .css
+│   │   │   ├── WeatherAssistant.jsx / .css
 │   │   │   └── WeeklyForecast.jsx / .css
 │   │   ├── utils/
 │   │   │   └── weather.js
@@ -51,6 +53,7 @@ Weather-App/
 
 - Node.js (v18+ recommended)
 - A WeatherAPI key from [weatherapi.com](https://www.weatherapi.com/)
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/) (for the Ask Weather AI Q&A feature)
 
 ### 1. Backend Setup
 
@@ -59,10 +62,11 @@ cd server
 npm install
 ```
 
-Create a `server/.env` file with your API key:
+Create a `server/.env` file with your API keys:
 
 ```env
 API_KEY=your_weatherapi_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
 Start the Express server (runs on port `5000`):
@@ -85,10 +89,11 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in your b
 
 ## API Endpoints
 
-The Express server exposes two proxy endpoints so your API key stays off the client:
+The Express server exposes three endpoints so your API keys stay off the client:
 
 - `GET /api/weather?city=<query>` — Fetches current weather, astronomy, hourly, and multi-day forecast data (`days=7`). Accepts a city name or `lat,lon` coordinates.
 - `GET /api/search?q=<query>` — Returns matching city suggestions for queries of 2 or more characters.
+- `POST /api/ai/ask` — Answers natural-language weather questions grounded in the active forecast using Gemini (`gemini-4-hydrogen`).
 
 ## Available Scripts
 
