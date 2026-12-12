@@ -1,58 +1,129 @@
-# Weather App
+# 🌦️ Weather App
 
-A full-stack weather forecast application built with React, TypeScript, Vite, and an Express backend proxy powered by [WeatherAPI](https://www.weatherapi.com/) and the Google Gemini Interactions API. Features an atmospheric glassmorphism UI that adapts to the searched city's local time of day and includes an AI weather Q&A assistant.
+A full-stack weather forecasting application that provides real-time weather information, hourly forecasts, weekly forecasts, and an AI-powered weather assistant.
 
-## Features
+The application allows users to search for weather conditions in different cities or use their current location to get local weather updates.
 
-- **Current Weather & Metrics:** Displays current temperature, daily high/low, feels-like temperature, weather condition icon, local time, wind speed, humidity, UV index, and sunrise/sunset times.
-- **City Search Autocomplete:** Debounced location search dropdown with keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`) and unambiguous coordinate selection.
-- **Current Location Support:** One-click **My location** button using the browser Geolocation API.
-- **Unit Toggle:** Switch seamlessly between `°C` / `km/h` and `°F` / `mph`.
-- **Next 24 Hours Forecast:** Horizontal hourly strip starting from the searched city's current hour with temperature and rain probability.
-- **Upcoming Multi-Day Forecast:** Daily forecast rows with precipitation chance, weather conditions, and relative temperature range bars.
-- **Time-of-Day Themes:** Dynamic sunrise, day, sunset, and night gradient backgrounds based on the selected city's local time.
-- **Ask Weather AI (Q&A):** Multi-turn weather Q&A assistant powered by Gemini (`gemini-4-hydrogen`) with quick-prompt suggestions grounded in the active city's live forecast.
+## ✨ Features
 
-## Tech Stack
+- **Current Weather:** View real-time temperature, weather conditions, humidity, wind speed, and other weather details.
+- **City Search:** Search for weather information in different cities.
+- **Location Detection:** Get weather updates based on your current location.
+- **Hourly Forecast:** Check upcoming weather conditions hour by hour.
+- **7-Day Forecast:** View the weather forecast for the upcoming week.
+- **Temperature Conversion:** Switch between Celsius (°C) and Fahrenheit (°F).
+- **AI Weather Assistant:** Get weather-related information and suggestions using Google Gemini.
+- **Dynamic UI:** Background gradients change according to the time of day.
 
-- **Frontend:** React 19, TypeScript, Vite, `date-fns`, CSS3
-- **Backend:** Node.js, Express 5, `@google/genai`, `node-fetch`, `cors`, `dotenv`
-- **APIs:** WeatherAPI (`forecast.json` & `search.json`), Google Gemini Interactions API
+## 🛠️ Tech Stack
 
-## Project Structure
+**Frontend**
+- React
+- TypeScript
+- Vite
+- CSS
 
-```text
-Weather-App/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── CurrentWeather.jsx / .css
-│   │   │   ├── HourlyForecast.jsx / .css
-│   │   │   ├── SearchBar.jsx / .css
-│   │   │   ├── WeatherAssistant.jsx / .css
-│   │   │   └── WeeklyForecast.jsx / .css
-│   │   ├── utils/
-│   │   │   └── weather.js
-│   │   ├── api.js
-│   │   ├── App.tsx / .css
-│   │   ├── index.css
-│   │   └── main.tsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.ts
-└── server/
-    ├── .env           
-    ├── index.js
-    └── package.json
+**Backend**
+- Node.js
+- Express.js
+
+**APIs**
+- WeatherAPI – Weather information and forecasts.
+- Google Gemini API – AI-powered weather assistance.
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
+- npm (comes with Node.js)
+- A code editor such as VS Code
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/tanishaghosh7/Weather-App.git
 ```
 
-## API Endpoints
+### 2. Navigate to the Project
 
-The Express server exposes three endpoints so your API keys stay off the client:
+```bash
+cd Weather-App
+```
 
-- `GET /api/weather?city=<query>` — Fetches current weather, astronomy, hourly, and multi-day forecast data (`days=7`). Accepts a city name or `lat,lon` coordinates.
-- `GET /api/search?q=<query>` — Returns matching city suggestions for queries of 2 or more characters.
-- `POST /api/ai/ask` — Answers natural-language weather questions grounded in the active forecast using Gemini (`gemini-4-hydrogen`).
-- `npm run lint` — Run `oxlint`
-- `npm run preview` — Preview the production build locally
+### 3. Install Backend Dependencies
+
+```bash
+cd backend
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file inside the backend directory and add:
+
+```env
+WEATHER_API_KEY=your_weather_api_key
+GEMINI_API_KEY=your_gemini_api_key
+PORT=5000
+```
+
+Replace the placeholder values with your actual API keys.
+
+### 5. Start the Backend
+
+Run the backend using the start command configured in your `package.json`.
+
+For example:
+
+```bash
+npm start
+```
+
+### 6. Start the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## 🔑 API Configuration
+
+This project uses:
+
+- **WeatherAPI:** To retrieve current weather conditions and forecasts.
+- **Google Gemini API:** To provide AI-powered weather assistance.
+
+You can obtain API keys from:
+
+- [WeatherAPI](https://www.weatherapi.com/)
+- [Google AI Studio](https://aistudio.google.com/)
+
+**Security Note:** Keep your API keys private. Never upload your `.env` file to GitHub. Use a `.env.example` file with placeholder values when sharing the project.
+
+## 🔮 Future Improvements
+
+- Add weather alerts and notifications.
+- Improve AI assistant responses.
+- Add more detailed weather visualizations.
+- Improve responsiveness across different devices.
+- Add additional weather-related features.
+
+## 👩‍💻 Author
+
+**Tanisha Ghosh**
+
+- GitHub: [@tanishaghosh7](https://github.com/tanishaghosh7)
+
+---
+
+⭐ If you find this project useful, feel free to star the repository!
