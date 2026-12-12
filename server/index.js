@@ -80,7 +80,28 @@ app.get('/api/weather', async (req, res) => {
     }
     return fetchWeatherApi('forecast.json', { q: city.trim(), days: '7' }, res);
 });
+app.get('/api/ai/test', async (req, res) => {
+    console.log("GEMINI TEST ROUTE CALLED");
+    try {
+        const ai = getGeminiClient();
 
+        const result = await ai.interactions.create({
+            model: 'gemini-4-hydrogen',
+            input: 'Say hello in one sentence.'
+        });
+
+        console.log('Full Gemini response:', JSON.stringify(result, null, 2));
+
+        res.json({
+            answer: result.output_text,
+            status: result.status
+        });
+
+    } catch (error) {
+        console.error('Gemini test failed:', error);
+        res.status(500).json({ error: error.message });
+    }
+});
 app.get('/api/search', async (req, res) => {
     const { q } = req.query;
     if (!q || typeof q !== 'string' || q.trim().length < 2) {
@@ -110,25 +131,44 @@ app.post('/api/ai/ask', async (req, res) => {
     const trimmedQuestion = question.trim().slice(0, 500);
 
     try {
-        const interaction = await ai.interactions.create({
-            model: 'gemini-4-hydrogen',
-            system_instruction:
-                'You are a concise, practical weather assistant inside a weather app. ' +
+        const request = {
+    system_instruction: 'You are a concise, practical weather assistant inside a weather app. ' +
                 'Answer the user question using ONLY the provided forecast JSON for the active city. ' +
                 'Use the user preferredUnit, mention specific times or days when helpful, ' +
                 'and keep replies clear and brief (2-4 short sentences). ' +
                 'If the forecast data does not cover the question, state that plainly.',
-            input: `Forecast data:\n${JSON.stringify(forecastContext)}\n\nQuestion: ${trimmedQuestion}`,
-            ...(previousInteractionId
-                ? { previous_interaction_id: previousInteractionId }
-                : {}),
-            generation_config: {
-                max_output_tokens: 450,
-            },
+    input: `Forecast data:\n${JSON.stringify(forecastContext)}\n\nQuestion: ${trimmedQuestion}`,
+    ...(previousInteractionId
+        ? { previous_interaction_id: previousInteractionId }
+        : {}),
+    generation_config: {
+        thinking_level: 'low',
+        max_output_tokens: 2048,
+    },
+};
+
+let interaction;
+try {
+    interaction = await ai.interactions.create({ ...request, model: 'gemini-4-hydrogen' });
+} catch (err) {
+    if (err.status !== 503) throw err;
+    console.log('Hydrogen busy, trying Flash-Lite');
+    interaction = await ai.interactions.create({ ...request, model: 'gemini-3.5-flash-lite' });
+}
+        console.log('Gemini interaction response:');
+        console.log(JSON.stringify(interaction, null, 2)); 
+        console.log('Output text:', interaction.output_text);
+        console.log('Interaction status:', interaction.status); 
+        console.log('Interaction steps:', interaction.steps);
+
+        if (!interaction.output_text) {
+           return res.status(502).json({
+           error: `Gemini returned no text (status: ${interaction.status}).`,
         });
+    }
 
         return res.json({
-            answer: interaction.output_text || 'I could not generate an answer for that question.',
+            answer: interaction.output_text ,
             interactionId: interaction.id,
         });
     } catch (e) {
